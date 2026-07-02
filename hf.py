@@ -1,16 +1,16 @@
-import Config
+import config
 from huggingface_hub import InferenceClient
 
 MODELS = getattr(
-    Config,
+    config,
     "HF_MODELS",
     ["meta-llama/Llama-3.1-8B-Instruct"],
 )
 
 def generate_response(prompt: str, temperature: float = 0.3, max_tokens: int = 512) -> str:
-    key = getattr(Config, "HF_API_KEY", None)
+    key = getattr(config, "HF_API_KEY", None)
     if not key:
-        return "Error: HF_API_KEY missing in Config.py"
+        return "Error: HF_API_KEY missing in config.py"
 
     last_err = None
     for m in MODELS:
