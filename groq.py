@@ -1,12 +1,12 @@
 # groq.py  (pip install openai)
-import Config
+import config
 from openai import OpenAI
 
 GROQ_URL = "https://api.groq.com/openai/v1"
-MODELS = getattr(Config, "GROQ_MODELS", ["llama-3.1-8b-instant", "mixtral-8x7b-32768"])
+MODELS = getattr(config, "GROQ_MODELS", ["llama-3.1-8b-instant", "mixtral-8x7b-32768"])
 
 def generate_response(prompt: str, temperature: float = 0.3, max_tokens: int = 512) -> str:
-    key = getattr(Config, "GROQ_API_KEY", None)
+    key = getattr(config, "GROQ_API_KEY", None)
     if not key:
         return "Error: GROQ_API_KEY missing in config.py"
     c = OpenAI(api_key=key, base_url=GROQ_URL)
